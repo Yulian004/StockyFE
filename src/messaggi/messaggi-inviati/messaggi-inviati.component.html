@@ -1,0 +1,59 @@
+<app-navbar [role]="role"></app-navbar>
+
+@if (showNewMessageModal) {
+  <app-nuovo-messaggio (closeModal)="closeNewMessageModal()"></app-nuovo-messaggio>
+}
+
+<section class="messages-page">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <button class="compose-btn" (click)="openNewMessage()">+ Nuovo Messaggio</button>
+    <ul class="menu">
+      <li>Notifiche</li>
+      <li>Posta in arrivo</li>
+      <li class="active">Inviati</li>
+      <li>Bozze</li>
+      <li>Spam</li>
+      <li>Cestino</li>
+    </ul>
+  </aside>
+
+  <!-- Contenuto principale -->
+  <main class="message-list">
+    <header class="list-header">
+      <h2>Messaggi Inviati</h2>
+      <input type="text" placeholder="Cerca nei messaggi..." />
+    </header>
+
+    <p class="role-info">
+      📤 Elenco dei messaggi che hai inviato ad altri utenti.
+    </p>
+
+    <ul class="messages">
+      @for (msg of messages; track msg.timestamp) {
+        <li class="message" (click)="selectMessage(msg)">
+          <div class="sender">
+            A: {{ msg.emailReceiver }}
+          </div>
+          <div class="subject">{{ msg.title }}</div>
+          <div class="time">{{ msg.timestamp | date: 'short' }}</div>
+        </li>
+      }
+    </ul>
+  </main>
+
+  <!-- Anteprima messaggio -->
+  @if (selectedMessage) {
+    <aside class="message-preview">
+      <header>
+        <h3>{{ selectedMessage.title }}</h3>
+        <span class="from">A: {{ selectedMessage.emailReceiver }}</span>
+        <span class="date">{{ selectedMessage.timestamp | date:'short' }}</span>
+      </header>
+
+      <div class="content">
+        <p [innerHTML]="selectedMessage.content"></p>
+      </div>
+    </aside>
+  }
+</section>

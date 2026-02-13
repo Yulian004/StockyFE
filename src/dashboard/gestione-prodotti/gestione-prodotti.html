@@ -1,0 +1,173 @@
+<app-navbar [role]="role"></app-navbar>
+
+<div class="register-page">
+  <div class="register-container">
+    <h2>Gestione Prodotti</h2>
+
+    <section class="form-card">
+      <h3>Crea Nuovo Prodotto</h3>
+
+      <!-- SELEZIONE CATEGORIA -->
+      <div class="category-select">
+        <label for="category">Categoria:</label>
+        <select
+          id="category"
+          [ngModel]="selectedCategory"
+          (ngModelChange)="onCategoryChange($event)"
+        >
+          <option value="" disabled>Seleziona una categoria</option>
+          <option value="GENERIC">Generico</option>
+          <option value="ELECTRONICS">Elettronico</option>
+          <option value="CLOTHES">Abbigliamento</option>
+          <option value="FOOD">Alimentare</option>
+        </select>
+      </div>
+
+      <!-- FORM PRINCIPALE -->
+      @if (selectedCategory) {
+        <form [formGroup]="createForm" (ngSubmit)="onCreate()"><!-- FORM PRINCIPALE -->
+          @if (selectedCategory) {
+            <form [formGroup]="createForm" (ngSubmit)="onCreate()">
+
+              <!-- Campi comuni -->
+              <div>
+                <label>Nome:</label>
+                <input type="text" formControlName="name" required />
+              </div>
+
+              <div>
+                <label>Quantità:</label>
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  formControlName="quantity"
+                  required
+                />
+              </div>
+
+              <div>
+                <label>Prezzo (€):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  formControlName="unit_price"
+                  required
+                />
+              </div>
+
+              <div>
+                <label>Status:</label>
+                <select formControlName="status" required>
+                  <option value="OK">Disponibile</option>
+                  <option value="LOW">In esaurimento</option>
+                  <option value="CRITICAL">Quasi esaurito</option>
+                  <option value="OUT_OF_STOCK">Esaurito</option>
+                </select>
+              </div>
+
+              <!-- Campi specifici per categoria -->
+              @switch (selectedCategory) {
+
+                @case ('ELECTRONICS') {
+                  <div>
+                    <label>Garanzia (mesi):</label>
+                    <input
+                      type="number"
+                      min="0"
+                      formControlName="warranty_months"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label>Classe Energetica:</label>
+                    <input type="text" formControlName="energy_class" required />
+                  </div>
+                }
+
+                @case ('FOOD') {
+                  <div>
+                    <label>Data di scadenza:</label>
+                    <input
+                      type="date"
+                      formControlName="expiration_date"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label>Biologico:</label>
+                    <select formControlName="is_organic">
+                      <option [ngValue]="true">Sì</option>
+                      <option [ngValue]="false">No</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label>Da frigo:</label>
+                    <select formControlName="is_refrigerated">
+                      <option [ngValue]="true">Sì</option>
+                      <option [ngValue]="false">No</option>
+                    </select>
+                  </div>
+                }
+
+                @case ('CLOTHES') {
+                  <div>
+                    <label>Brand:</label>
+                    <input type="text" formControlName="brand" required />
+                  </div>
+
+                  <div>
+                    <label>Materiale:</label>
+                    <input type="text" formControlName="material" required />
+                  </div>
+
+                  <div>
+                    <label>Colore:</label>
+                    <input type="text" formControlName="color" required />
+                  </div>
+
+                  <div>
+                    <label>Taglia:</label>
+                    <input type="text" formControlName="size" required />
+                  </div>
+                }
+
+                @default {
+                  <p>Categoria selezionata: {{ selectedCategory }}</p>
+                }
+              }
+
+              <!-- Bottoni finali -->
+              <div class="button-group">
+                <button type="submit" [disabled]="loadingCreate">
+                  {{ loadingCreate ? 'Creazione in corso...' : 'Crea' }}
+                </button>
+
+                <button
+                  type="button"
+                  style="background: red; margin-left: 0.5rem"
+                  [routerLink]="'/dashboard'"
+                >
+                  Annulla
+                </button>
+              </div>
+
+            </form>
+          }
+        </form>
+      }
+
+      @if (successMessage) {
+        <p class="alert alert-success">{{ successMessage }}</p>
+      }
+
+      @if (errorMessage) {
+        <p class="alert alert-danger">{{ errorMessage }}</p>
+      }
+    </section>
+  </div>
+</div>

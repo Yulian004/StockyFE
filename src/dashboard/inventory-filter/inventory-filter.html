@@ -1,0 +1,154 @@
+<!-- Trigger filtri (mobile) -->
+<div class="d-grid d-md-none mb-3">
+  <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtersOffcanvas"
+          aria-controls="filtersOffcanvas">
+    Filtri
+  </button>
+</div>
+
+<!-- Offcanvas Mobile -->
+<div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="filtersOffcanvas"
+     aria-labelledby="filtersOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="filtersOffcanvasLabel">Filtri</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Chiudi"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form (ngSubmit)="applyFilters()" class="row g-3">
+      <!-- Categoria -->
+      <div class="col-12">
+        <label class="form-label d-block">Categoria</label>
+        <div class="dropdown w-100">
+          <button class="btn btn-outline-secondary w-100 dropdown-toggle text-start" type="button"
+                  id="categoryDropdown_m" data-bs-toggle="dropdown" aria-expanded="false">
+            Seleziona categorie
+          </button>
+          <ul class="dropdown-menu w-100 p-2" aria-labelledby="categoryDropdown_m">
+            <li><label class="dropdown-item"><input type="checkbox"
+                                                    [checked]="selectedCategories.includes('food')" (change)="toggleCategory('food')"> Alimentari</label>
+            </li>
+            <li><label class="dropdown-item"><input type="checkbox"
+                                                    [checked]="selectedCategories.includes('clothes')" (change)="toggleCategory('clothes')">
+              Abbigliamento</label></li>
+            <li><label class="dropdown-item"><input type="checkbox"
+                                                    [checked]="selectedCategories.includes('electronics')" (change)="toggleCategory('electronics')">
+              Elettronica</label></li>
+            <li><label class="dropdown-item"><input type="checkbox"
+                                                    [checked]="selectedCategories.includes('home')" (change)="toggleCategory('home')"> Casa</label></li>
+            <li><label class="dropdown-item"><input type="checkbox"
+                                                    [checked]="selectedCategories.includes('sport')" (change)="toggleCategory('sport')"> Sport</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Stato -->
+      <div class="col-12 form-floating">
+        <select class="form-select" [(ngModel)]="statusFilter" name="statusFilter_m">
+          <option value="" disabled hidden>Seleziona stato</option>
+          <option value="OK">Disponibile</option>
+          <option value="LOW">In esaurimento</option>
+          <option value="CRITICAL">Quasi esaurito</option>
+          <option value="OUT_OF_STOCK">Esaurito</option>
+        </select>
+        <label for="statusFilter_m">Stato</label>
+      </div>
+
+      <!-- Cerca -->
+      <div class="col-12 form-floating">
+        <input type="text" class="form-control" placeholder="Cerca" [(ngModel)]="searchText" name="searchText_m">
+        <label for="searchText_m">Cerca (nome, SKU, descrizione)</label>
+      </div>
+
+      <!-- Ordina -->
+      <div class="col-12 form-floating">
+        <select class="form-select" [(ngModel)]="sortBy" name="sortBy_m" id="sortBy_m">
+          <option value="" disabled hidden></option>
+          <option value="name-asc">Nome (A→Z)</option>
+          <option value="name-desc">Nome (Z→A)</option>
+          <option value="price-asc">Prezzo (crescente)</option>
+          <option value="price-desc">Prezzo (decrescente)</option>
+          <option value="stock-asc">Giacenza (crescente)</option>
+          <option value="stock-desc">Giacenza (decrescente)</option>
+        </select>
+        <label for="sortBy_m">Ordina per</label>
+      </div>
+
+      <div class="col-12 d-grid gap-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()">Reimposta</button>
+        <button type="submit" class="btn btn-primary">Applica</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Desktop / Tablet -->
+<form (ngSubmit)="applyFilters()" class="filter-form d-none d-md-grid">
+
+  <!-- Riga 1 -->
+  <div>
+    <label class="form-label d-block">Categoria</label>
+    <div class="dropdown w-100">
+      <button class="btn btn-outline-secondary w-100 dropdown-toggle text-start" type="button"
+              id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        Seleziona categorie
+      </button>
+      <ul class="dropdown-menu w-100 p-2" aria-labelledby="categoryDropdown">
+        <li><label class="dropdown-item"><input type="checkbox"
+                                                [checked]="selectedCategories.includes('food')" (change)="toggleCategory('food')"> Alimentari</label></li>
+        <li><label class="dropdown-item"><input type="checkbox"
+                                                [checked]="selectedCategories.includes('clothes')" (change)="toggleCategory('clothes')">
+          Abbigliamento</label></li>
+        <li><label class="dropdown-item"><input type="checkbox"
+                                                [checked]="selectedCategories.includes('electronics')" (change)="toggleCategory('electronics')">
+          Elettronica</label></li>
+        <li><label class="dropdown-item"><input type="checkbox"
+                                                [checked]="selectedCategories.includes('home')" (change)="toggleCategory('home')"> Casa</label></li>
+        <li><label class="dropdown-item"><input type="checkbox"
+                                                [checked]="selectedCategories.includes('sport')" (change)="toggleCategory('sport')"> Sport</label></li>
+        <li><label class="dropdown-item"><input type="checkbox"
+                                                [checked]="selectedCategories.includes('generic')" (change)="toggleCategory('generic')"> Generico</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="form-floating">
+    <select class="form-select" [(ngModel)]="statusFilter" name="statusFilter">
+      <option value="" disabled hidden>Seleziona stato</option>
+      <option value="OK">Disponibile</option>
+      <option value="LOW">In esaurimento</option>
+      <option value="CRITICAL">Quasi esaurito</option>
+      <option value="OUT_OF_STOCK">Esaurito</option>
+    </select>
+    <label for="statusFilter">Stato</label>
+  </div>
+
+  <div>
+    <button type="button" class="btn btn-outline-secondary w-100" (click)="resetFilters()">Reimposta</button>
+  </div>
+
+  <!-- Riga 2 -->
+  <div class="form-floating">
+    <input type="text" class="form-control" placeholder="Cerca" [(ngModel)]="searchText" name="searchText">
+    <label for="searchText">Cerca (nome, SKU, descrizione)</label>
+  </div>
+
+  <div class="form-floating">
+    <select class="form-select" [(ngModel)]="sortBy" name="sortBy" id="sortBy">
+      <option value="" disabled hidden></option>
+      <option value="name-asc">Nome (A→Z)</option>
+      <option value="name-desc">Nome (Z→A)</option>
+      <option value="price-asc">Prezzo (crescente)</option>
+      <option value="price-desc">Prezzo (decrescente)</option>
+      <option value="stock-asc">Giacenza (crescente)</option>
+      <option value="stock-desc">Giacenza (decrescente)</option>
+    </select>
+    <label for="sortBy">Ordina per</label>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-primary w-100">Applica</button>
+  </div>
+</form>
+
+<!-- Chip attivi -->
+<div id="activeChips" class="d-flex flex-wrap gap-2 mt-3"></div>

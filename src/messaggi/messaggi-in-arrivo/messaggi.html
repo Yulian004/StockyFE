@@ -1,0 +1,135 @@
+<app-navbar [role]="role"></app-navbar>
+
+@if(showNewMessageModal) {
+  <app-nuovo-messaggio
+    (closeModal)="closeNewMessageModal()"
+    (sendMessage)="sendMessage($event)">
+  </app-nuovo-messaggio>
+}
+
+<section class="messages-page">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <button class="compose-btn" (click)="openNewMessage()">+ Nuovo Messaggio</button>
+    <ul class="menu">
+      <li (click)="setView('notifications')" [class.active]="view === 'notifications'">Notifiche</li>
+      <li (click)="setView('inbox')" [class.active]="view === 'inbox'">Posta in arrivo</li>
+      <li (click)="setView('sent')" [class.active]="view === 'sent'">Inviati</li>
+      <li (click)="setView('archive')" [class.active]="view === 'archive'">Archiviati</li>
+      <li (click)="setView('trash')" [class.active]="view === 'trash'">Cestino</li>
+    </ul>
+  </aside>
+
+  <!-- Message-list -->
+  <main class="message-list">
+    <header class="list-header">
+      @if(view === 'inbox') { <h2>Posta in arrivo</h2> }
+      @else if(view === 'sent') { <h2>Messaggi inviati</h2> }
+      @else if(view === 'archive') { <h2>Archiviati</h2> }
+      @else if(view === 'trash') { <h2>Cestino</h2> }
+      @else if(view === 'notifications') { <h2>Notifiche</h2> }
+    </header>
+
+    @if(view === 'notifications') {
+      <div class="notif-filter">
+        <button [class.active]="notifFilter === 'all'" (click)="setFilter('all')">Tutte</button>
+        <button [class.active]="notifFilter === 'unread'" (click)="setFilter('unread')">Non lette</button>
+        <button [class.active]="notifFilter === 'read'" (click)="setFilter('read')">Lette</button>
+      </div>
+    }
+
+    <ul class="messages">
+      @if(view === 'inbox') {
+        @for(msg of messages; track msg.id) {
+          <li class="message" [class.unread]="!msg.read" (click)="selectMessage(msg)">
+            <div class="sender">{{ msg.emailSender }}</div>
+            <div class="subject">{{ msg.title }}</div>
+            <div class="time">{{ msg.timestamp | date:'short' }}</div>
+            <div class="message-actions">
+              <button class="action-btn" (click)="onArchiveMessage(msg.id, $event)">📥</button>
+              <button class="action-btn" (click)="onDeleteMessage(msg.id, $event)">🗑️</button>
+            </div>
+          </li>
+        }
+        @if(messages.length === 0) { <p class="empty-list">La posta in arrivo è vuota.</p> }
+      }
+
+      @if(view === 'sent') {
+        @for(msg of sentMessages; track msg.id) {
+          <li class="message" (click)="selectMessage(msg)">
+            <div class="sender">A: {{ msg.emailReceiver }}</div>
+            <div class="subject">{{ msg.title }}</div>
+            <div class="time">{{ msg.timestamp | date:'short' }}</div>
+          </li>
+        }
+        @if(sentMessages.length === 0) { <p class="empty-list">Nessun messaggio inviato.</p> }
+      }
+
+      @if(view === 'archive') {
+        @for(msg of archivedMessages; track msg.id) {
+          <li class="message" (click)="selectMessage(msg)">
+            <div class="sender">{{ msg.emailSender }}</div>
+            <div class="subject">{{ msg.title }}</div>
+            <div class="time">{{ msg.timestamp | date:'short' }}</div>
+            <div class="message-actions">
+              <button class="action-btn" (click)="onUnarchiveMessage(msg.id, $event)">⤴️</button>
+            </div>
+          </li>
+        }
+        @if(archivedMessages.length === 0) { <p class="empty-list">Nessun messaggio archiviato.</p> }
+      }
+
+      @if(view === 'trash') {
+        @for(msg of deletedMessages; track msg.id) {
+          <li class="message" (click)="selectMessage(msg)">
+            <div class="sender">{{ msg.emailSender }}</div>
+            <div class="subject">{{ msg.title }}</div>
+            <div class="time">{{ msg.timestamp | date:'short' }}</div>
+            <div class="message-actions">
+              <button class="action-btn" (click)="onRestoreMessage(msg.id, $event)">⤴️</button>
+            </div>
+          </li>
+        }
+        @if(deletedMessages.length === 0) { <p class="empty-list">Il cestino è vuoto.</p> }
+      }
+
+      @if(view === 'notifications') {
+        @for(notif of filteredNotifications; track notif.title) {
+          <li class="message" [class.unread]="!notif.read">
+            <div class="sender">{{ notif.title }}</div>
+            <div class="subject">{{ notif.description }}</div>
+            <div class="time">{{ notif.time }}</div>
+            <button class="read-toggle" (click)="toggleRead(notif)">
+              {{ notif.read ? '✔️' : '❗' }}
+            </button>
+          </li>
+        }
+        @if(filteredNotifications.length === 0) { <p class="empty-list">Nessuna notifica.</p> }
+      }
+    </ul>
+  </main>
+
+  <!-- Preview overlay -->
+  @if(selectedMessage) {
+    <aside class="message-preview active">
+      <header>
+        <div class="preview-actions">
+          @if(view === 'inbox') {
+            <button (click)="onArchiveMessage(selectedMessage.id, $event)">Archivia</button>
+            <button (click)="onDeleteMessage(selectedMessage.id, $event)">Elimina</button>
+            <button (click)="closePreview()">x</button>
+          }
+          @if(view === 'archive') { <button (click)="onUnarchiveMessage(selectedMessage.id, $event)">Ripristina</button> }
+          @if(view === 'trash') { <button (click)="onRestoreMessage(selectedMessage.id, $event)">Ripristina</button> }
+        </div>
+        <h3>{{ selectedMessage.title }}</h3>
+        <span class="from">
+          @if(view === 'sent') { A: {{ selectedMessage.emailReceiver }} }
+          @else { Da: {{ selectedMessage.emailSender }} }
+        </span>
+        <span class="date">{{ selectedMessage.timestamp | date:'short' }}</span>
+      </header>
+      <div class="content" [innerHTML]="selectedMessage.content"></div>
+    </aside>
+  }
+</section>

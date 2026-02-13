@@ -1,0 +1,138 @@
+.messages-page {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #00b4d8, #fdfdfd);
+  min-height: 100vh;
+  color: #fff;
+  animation: fadeInUp 0.8s ease;
+  display: flex;
+  gap: 2rem;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 0 0 220px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+
+
+.sidebar .compose-btn:hover {
+  background: #caf0f8;
+  transform: translateY(-2px);
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu li:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.menu li.active {
+  background: rgba(255, 255, 255, 0.3);
+  font-weight: bold;
+}
+
+/* Contenitore principale dinamico */
+.messages-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+/* Lista messaggi */
+.message-list {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  transition: flex 0.4s ease;
+}
+
+/* Messaggi */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.message {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.message:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.message.active {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.02);
+}
+
+
+/* Animazioni */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .messages-page {
+    flex-direction: column;
+  }
+
+  .messages-container {
+    flex-direction: column;
+  }
+
+  .message-preview {
+    position: static;
+    width: 100%;
+    animation: fadeInUp 0.4s ease;
+    margin-top: 1rem;
+  }
+
+  .messages-container.preview-open .message-list {
+    flex: 1;
+  }
+}

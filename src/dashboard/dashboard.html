@@ -1,0 +1,147 @@
+<app-navbar [role]="role"></app-navbar>
+
+<div class="dashboard-container">
+
+  <h2>Benvenuto in Stocky!</h2>
+
+  <!-- Messaggi introduttivi -->
+  @if (role === 'ADMIN') {
+    <section>
+      <h3>Area Amministratore</h3>
+      <p>Puoi gestire utenti, impostazioni e prodotti</p>
+      <app-inventory-filter
+        [products]="products"
+        (filteredProducts)="onFilteredProducts($event)"
+      ></app-inventory-filter>
+
+    </section>
+  } @else if (role === 'SUPERUSER') {
+    <section>
+      <h3>Area Supervisore</h3>
+      <p>Puoi aggiungere, modificare o eliminare prodotti</p>
+      <app-inventory-filter
+        [products]="products"
+        (filteredProducts)="onFilteredProducts($event)"
+      ></app-inventory-filter>
+    </section>
+  } @else if (role === 'STANDARD') {
+    <section>
+      <h3>Area Utente</h3>
+      <p>Puoi acquistare, vendere o aggiornare quantità dei prodotti</p>
+      <app-inventory-filter
+        [products]="products"
+        (filteredProducts)="onFilteredProducts($event)"
+      ></app-inventory-filter>
+    </section>
+  }
+
+  <!-- INVENTARIO -->
+  <section class="inventory-page">
+    <header class="inventory-header">
+      <h2>Inventario</h2>
+      <p class="subtitle">Gestione e visualizzazione dei prodotti</p>
+
+      <div class="actions">
+        @if (role === 'SUPERUSER') {
+          <button class="btn-primary" (click)="goToGestioneProdotti()">
+           + Aggiungi nuovo
+          </button>
+        }
+      </div>
+    </header>
+
+    <!-- FORM AGGIUNTA PRODOTTO -->
+<!--    @if (showAddForm && role === 'SUPERUSER') {-->
+<!--      <div class="add-form">-->
+<!--        <button class="btn-primary" (click)="">-->
+<!--          + Aggiungi nuovo-->
+<!--        </button>-->
+<!--      </div>-->
+<!--    }-->
+
+    <!-- TABELLA PRODOTTI -->
+    <div class="inventory-table">
+      <table>
+        <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Quantità</th>
+          <th>Prezzo</th>
+          <th>Stato</th>
+          <th>Operazioni</th>
+        </tr>
+        </thead>
+
+        <tbody>
+          @for (product of filteredProducts; track product.id) {
+            <tr [class.editing]="editingProductId === product.id">
+              <td>
+                @if (editingProductId === product.id) {
+                  <input [(ngModel)]="product.name" />
+                } @else {
+                  {{ product.name }}
+                }
+              </td>
+
+              <td>
+                @if (editingProductId === product.id) {
+                  <input [(ngModel)]="product.category" />
+                } @else {
+                  {{ product.category | typeLabel}}
+                }
+              </td>
+
+              <td>
+                @if (editingProductId === product.id) {
+                  <input type="number" [(ngModel)]="product.quantity" min="0" />
+                } @else {
+                  {{ product.quantity }}
+                }
+              </td>
+
+              <td>
+                @if (editingProductId === product.id) {
+                  <input type="number" [(ngModel)]="product.unit_price" step="0.01" />
+                } @else {
+                  {{ product.unit_price }}
+                }
+              </td>
+
+              <td>
+                @if (editingProductId === product.id) {
+                  <select [(ngModel)]="product.status">
+                    <option value="OK">Disponibile</option>
+                    <option value="LOW">In esaurimento</option>
+                    <option value="CRITICAL">Quasi esaurito</option>
+                    <option value="OUT_OF_STOCK">Esaurito</option>
+                  </select>
+                } @else {
+                  {{ product.status | typeLabel }}
+                }
+              </td>
+
+              <td>
+                @if (role === 'SUPERUSER' || role === 'ADMIN') {
+                  @if (editingProductId === product.id) {
+                    <button (click)="saveEdit(product)">💾</button>
+                    <button (click)="cancelEdit()">❌</button>
+                  } @else {
+                    <button (click)="startEdit(product)">⚙️</button>
+                    <button (click)="deleteProduct(product.id)">🗑️</button>
+                  }
+                } @else if (role === 'STANDARD') {
+                  <button (click)="addQuantity(product)">➕</button>
+                  <button (click)="subQuantity(product)">➖</button>
+                  <button (click)="adjustQuantity(product)">⚙️</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6">Nessun prodotto disponibile</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

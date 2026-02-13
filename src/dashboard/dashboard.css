@@ -1,0 +1,280 @@
+/* ===== DASHBOARD PAGE ===== */
+.dashboard-container {
+  background: linear-gradient(135deg, #60c2df, #1b5473);
+  min-height: 100vh;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-container h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #caf0f8;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  margin-bottom: 2rem;
+  letter-spacing: 0.5px;
+  animation: fadeInDown 0.8s ease;
+}
+
+/* ===== SECTION BOX ===== */
+section {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  max-width: 950px;
+  width: 95%;
+  margin: 1.5rem auto;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.8s ease;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 1;
+}
+
+section:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ===== INVENTORY SECTION ===== */
+.inventory-page {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 1;
+}
+
+/* ===== HEADER INVENTARIO ===== */
+.inventory-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.inventory-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.inventory-header .subtitle {
+  font-size: 1rem;
+  color: #dff6ff;
+  margin-bottom: 1rem;
+}
+
+.inventory-header .actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* ===== BOTTONE PRINCIPALE ===== */
+.btn-primary {
+  background-color: #0096c7;
+  border: none;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background-color: #00b4d8;
+  transform: scale(1.03);
+}
+
+/* ===== FORM AGGIUNTA ===== */
+.add-form {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.add-form h4 {
+  color: #caf0f8;
+  margin-bottom: 0.8rem;
+}
+
+.add-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.add-form input,
+.add-form select {
+  flex: 1 1 160px;
+  height: 2.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  padding: 0 0.6rem;
+  font-size: 0.95rem;
+  color: #000;
+}
+
+.add-form button {
+  flex: 1 1 150px;
+}
+
+/* ===== INVENTORY TABLE ===== */
+.inventory-table {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow-x: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin-top: 1.2rem;
+}
+
+/* Mantiene layout stabile */
+.inventory-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #fff;
+}
+
+/* Applica ellipsis solo alle colonne di testo */
+.inventory-table td:not(:last-child),
+.inventory-table th:not(:last-child) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* L'ultima colonna deve mostrare tutti i bottoni */
+.inventory-table td:last-child {
+  white-space: nowrap;
+  overflow: visible;
+  min-width: 170px;
+  width: 170px;
+  text-align: center;
+}
+
+th, td {
+  padding: 12px;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+  height: 48px;
+}
+
+th {
+  color: #caf0f8;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+tr:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Input e select dentro la tabella */
+.inventory-table input,
+.inventory-table select {
+  height: 36px;
+  min-width: 100px;
+  max-width: 140px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  box-sizing: border-box;
+  padding: 0 0.5rem;
+  color: #000;
+  background: #fff;
+}
+
+/* ===== BOTTONI OPERAZIONI ===== */
+td button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin: 0 0.2rem;
+  padding: 4px 6px;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+td button:hover {
+  transform: scale(1.15);
+}
+
+/* Colori differenziati per azioni principali */
+td button:nth-child(1):hover {
+  color: #00ffb7; /* verde acqua */
+}
+
+td button:nth-child(2):hover {
+  color: #ff6b6b; /* rosso chiaro */
+}
+
+/* Bottoni add/sub/adjust visibili e colorati */
+td button::before {
+  display: inline-block;
+}
+
+/* Se vuoi evidenziare i bottoni per i ruoli standard */
+.standard-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.btn-action {
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.btn-action.add {
+  background-color: #28a745; /* verde */
+}
+
+.btn-action.sub {
+  background-color: #dc3545; /* rosso */
+}
+
+.btn-action.adjust {
+  background-color: #0d6efd; /* blu */
+}
+
+.btn-action:hover {
+  opacity: 0.9;
+}
+
+/* Mantieni layout coerente durante editing */
+tr.editing td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== ANIMAZIONI ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.status.out-stock {
+  background: #e53935;
+}

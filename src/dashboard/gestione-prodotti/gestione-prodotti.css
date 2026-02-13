@@ -1,0 +1,217 @@
+/* Layout principale */
+.register-page {
+  display: flex;
+  justify-content: center;
+  background: #eef2f7;
+  padding: 40px;
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 1300px;
+}
+
+/* TITOLO */
+.register-container h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f1f3d;
+  margin-bottom: 30px;
+}
+
+/* ALERT MESSAGGI */
+.alert {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.alert-success {
+  background: #e6f4ea;
+  border-left: 5px solid #1e8449;
+  color: #145a32;
+}
+
+.alert-danger {
+  background: #fdecea;
+  border-left: 5px solid #b03a2e;
+  color: #7b241c;
+}
+
+/* GRID 2 CARD */
+.forms-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.form-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 10px;
+  border: 1px solid #ced4e2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.form-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #143461;
+  margin-bottom: 20px;
+}
+
+/* FORM GRUPPI */
+form div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+label {
+  font-size: 14px;
+  color: #1d3557;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+/* INPUT */
+input, select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #b5c2d9;
+  background: #fdfdfd;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: #205fec;
+  box-shadow: inset 0 0 2px rgba(32,95,236,0.4);
+}
+
+/* ERROR TEXT */
+small {
+  font-size: 12px;
+  color: #c0392b;
+  margin-top: 4px;
+}
+
+/* BUTTONS */
+button {
+  padding: 10px;
+  background: #154ba0;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 6px;
+}
+
+button:hover:not(:disabled) {
+  background: #0b377a;
+}
+
+button:disabled {
+  background: #a0aac0;
+  cursor: not-allowed;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.search-bar input {
+  flex: 1;
+}
+
+/* LISTA PRODOTTI */
+.user-list-card {
+  margin-top: 25px;
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 10px;
+  border: 1px solid #cfd6e3;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.user-list-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f3460;
+  margin-bottom: 15px;
+}
+
+/* ITEM */
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e1e6f0;
+  font-size: 14px;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+.role-tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Disponibile */
+.role-tag.available {
+  background: #d4efdf;
+  color: #1e8449;
+  border: 1px solid #1e8449;
+}
+
+/* Non disponibile */
+.role-tag.out-stock {
+  background: #fdecea;
+  color: #b03a2e;
+  border: 1px solid #b03a2e;
+}
+
+select {
+  color: #000;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.category-select {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-select select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #b5c2d9;
+  background: #ffffff;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.category-select select:focus {
+  border-color: #205fec;
+  box-shadow: inset 0 0 2px rgba(32,95,236,0.4);
+}
+
